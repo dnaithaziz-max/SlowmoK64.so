@@ -13,9 +13,9 @@ jobs:
 
       - name: Download AML SDK
         run: |
-          wget -O aml.zip https://github.com
-          unzip -q aml.zip
-          mv AndroidModLoader-main/mod ./mod
+          git clone --depth=1 https://github.com aml_sdk
+          MOD_DIR=$(find aml_sdk -type f -name "amlmod.h" -printf "%h\n" | head -n 1)
+          cp -r "$MOD_DIR" ./mod
 
       - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
